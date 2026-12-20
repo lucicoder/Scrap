@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Sell your scrap online at best market rates. Free doorstep pickup, digital weighing scale and instant UPI/cash payment. Book a Kabadiwala pickup today." />
+  <title>GreenKabadi — Sell Scrap Online | Best Rates, Free Doorstep Pickup</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ============ STICKY NAVBAR ============ -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#hero" class="brand" aria-label="GreenKabadi home">
+        <span class="brand-icon"><i class="fa-solid fa-recycle"></i></span>
+        <span class="brand-text">Green<span>Kabadi</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#rates">Rates</a>
+        <a href="#calculator">Calculator</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#areas">Service Areas</a>
+        <a href="#book">Book Pickup</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#book" class="btn btn-primary btn-nav">Book Pickup</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <span class="hero-eyebrow"><i class="fa-solid fa-location-dot"></i> Doorstep scrap pickup across your city</span>
+          <h1>Sell Your Scrap Online at <span class="accent">Best Market Rates</span> — Free Doorstep Pickup</h1>
+          <p>No haggling, no guesswork. We weigh on a certified digital scale, pay instantly via UPI or cash, and pick up from your home the very same day.</p>
+
+          <div class="hero-trust">
+            <div class="trust-badge">
+              <i class="fa-solid fa-scale-balanced"></i>
+              <div><strong>Digital Weighing</strong><small>100% accurate, on-the-spot</small></div>
+            </div>
+            <div class="trust-badge">
+              <i class="fa-solid fa-bolt"></i>
+              <div><strong>Instant Payment</strong><small>UPI or cash, immediately</small></div>
+            </div>
+            <div class="trust-badge">
+              <i class="fa-solid fa-truck-fast"></i>
+              <div><strong>Same-Day Pickup</strong><small>Slots from 9 AM – 8 PM</small></div>
+            </div>
+          </div>
+
+          <div class="hero-cta">
+            <a href="#rates" class="btn btn-primary btn-lg"><i class="fa-solid fa-tags"></i> Check Today's Rates</a>
+            <a href="#book" class="btn btn-outline btn-lg"><i class="fa-solid fa-calendar-check"></i> Book Free Pickup</a>
+          </div>
+
+          <p class="hero-note"><i class="fa-solid fa-circle-info"></i> Minimum pickup load: <strong>10 kg</strong> of scrap (or equivalent value).</p>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-card-stack">
+            <div class="hero-card">
+              <div class="hc-icon"><i class="fa-solid fa-newspaper"></i></div>
+              <div class="hc-body">
+                <span>Today's top rate</span>
+                <strong>Copper Wire — ₹480/kg</strong>
+              </div>
+            </div>
+            <div class="hero-card">
+              <div class="hc-icon"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+              <div class="hc-body">
+                <span>Average home pickup earns</span>
+                <strong>₹250 – ₹2,500</strong>
+              </div>
+            </div>
+            <div class="hero-card">
+              <div class="hc-icon"><i class="fa-solid fa-shield-halved"></i></div>
+              <div class="hc-body">
+                <span>1,200+ happy pickups</span>
+                <strong>Rated 4.9/5 by customers</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RATE LIST ============ -->
+    <section class="section rates-section" id="rates">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Today's Scrap Rates</h2>
+            <p>Live prices we pay at your doorstep. Add items to build an instant estimate.</p>
+          </div>
+          <span class="updated-badge" id="lastUpdatedBadge">
+            <i class="fa-solid fa-clock-rotate-left"></i> Rates last updated: <strong id="lastUpdatedDate">—</strong>
+          </span>
+        </div>
+
+        <!-- Search -->
+        <div class="rate-controls">
+          <div class="search-wrap">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="search" id="rateSearch" placeholder="Search materials — newspaper, copper, AC…" aria-label="Search scrap materials" />
+          </div>
+
+          <!-- Category pills -->
+          <div class="pill-row" id="categoryPills" role="tablist" aria-label="Filter by category"></div>
+        </div>
+
+        <!-- Material cards grid -->
+        <div class="rate-grid" id="rateGrid"></div>
+        <p class="empty-state" id="rateEmpty" hidden><i class="fa-solid fa-leaf"></i> No materials match your search.</p>
+      </div>
+    </section>
+
+    <!-- ============ CALCULATOR ============ -->
+    <section class="section calculator-section" id="calculator">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Scrap Value Calculator</h2>
+            <p>Tap “+ Add to Estimate” on any rate card above, then enter approximate weight or quantity below.</p>
+          </div>
+        </div>
+
+        <div class="calc-layout">
+          <!-- Itemized estimate list -->
+          <div class="card calc-card">
+            <div class="calc-card-head">
+              <h3><i class="fa-solid fa-calculator"></i> Your Estimate</h3>
+              <button class="btn btn-ghost btn-sm" id="clearEstimate"><i class="fa-solid fa-eraser"></i> Clear all</button>
+            </div>
+
+            <div id="estimateList" class="estimate-list">
+              <p class="estimate-empty" id="estimateEmpty"><i class="fa-solid fa-basket-shopping"></i> Nothing added yet. Pick items from the rate list above to get an instant estimate.</p>
+            </div>
+
+            <div class="calc-total">
+              <span>Estimated Value</span>
+              <strong id="estimateTotal">₹0</strong>
+            </div>
+
+            <button class="btn btn-primary btn-lg btn-block" id="estimateToBooking">
+              <i class="fa-solid fa-truck-fast"></i> Book Pickup with This Estimate
+            </button>
+            <p class="calc-disclaimer"><i class="fa-solid fa-circle-info"></i> Final value is confirmed after on-site digital weighing. Rates may vary slightly with scrap quality.</p>
+          </div>
+
+          <!-- Calculator how-to side card -->
+          <aside class="card calc-tips">
+            <h3><i class="fa-solid fa-lightbulb"></i> Getting the best price</h3>
+            <ul class="tips-list">
+              <li><i class="fa-solid fa-droplet"></i> Keep paper &amp; cardboard <strong>clean and dry</strong> — wet loads fetch lower rates.</li>
+              <li><i class="fa-solid fa-scissors"></i> Remove plastic coating, tape and staples where easy; segregation earns more.</li>
+              <li><i class="fa-solid fa-plug-circle-xmark"></i> For appliances, mention working condition in booking notes.</li>
+              <li><i class="fa-solid fa-weight-hanging"></i> Bundle metals separately: iron, copper and brass pay very different rates.</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HOW IT WORKS ============ -->
+    <section class="section how-section" id="how-it-works">
+      <div class="container">
+        <div class="section-head center">
+          <h2>How It Works</h2>
+          <p>Three simple steps from doorstep to payment.</p>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card card">
+            <span class="step-no">1</span>
+            <div class="step-icon"><i class="fa-solid fa-calendar-check"></i></div>
+            <h3>Check Rates &amp; Schedule</h3>
+            <p>Browse live rates, build your estimate, and book a free pickup slot online or over WhatsApp.</p>
+          </div>
+          <div class="step-card card">
+            <span class="step-no">2</span>
+            <div class="step-icon"><i class="fa-solid fa-scale-balanced"></i></div>
+            <h3>Doorstep Digital Weighing</h3>
+            <p>Our pickup executive weighs every item in front of you on a certified digital scale. Full transparency.</p>
+          </div>
+          <div class="step-card card">
+            <span class="step-no">3</span>
+            <div class="step-icon"><i class="fa-solid fa-money-bill-transfer"></i></div>
+            <h3>Instant Cash / UPI Payment</h3>
+            <p>Get paid the exact agreed amount instantly via UPI or cash before we carry your scrap away.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BOOKING FORM ============ -->
+    <section class="section booking-section" id="book">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Book a Free Doorstep Pickup</h2>
+            <p>Fill the form — your booking opens as a ready-to-send WhatsApp message. No app download needed.</p>
+          </div>
+        </div>
+
+        <div class="card booking-card">
+          <form id="bookingForm" novalidate>
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="bkName">Full Name <span class="req">*</span></label>
+                <input type="text" id="bkName" name="name" placeholder="e.g. Rohit Sharma" autocomplete="name" />
+                <small class="err" data-err-for="bkName"></small>
+              </div>
+
+              <div class="form-field">
+                <label for="bkPhone">Mobile Number <span class="req">*</span></label>
+                <input type="tel" id="bkPhone" name="phone" placeholder="10-digit mobile number" inputmode="numeric" autocomplete="tel" maxlength="10" />
+                <small class="err" data-err-for="bkPhone"></small>
+              </div>
+
+              <div class="form-field">
+                <label for="bkArea">Locality / Colony <span class="req">*</span></label>
+                <input type="text" id="bkArea" name="area" placeholder="e.g. Sector 21, Near City Mall" />
+                <small class="err" data-err-for="bkArea"></small>
+              </div>
+
+              <div class="form-field">
+                <label for="bkDate">Preferred Date <span class="req">*</span></label>
+                <input type="date" id="bkDate" name="date" />
+                <small class="err" data-err-for="bkDate"></small>
+              </div>
+
+              <div class="form-field">
+                <label for="bkSlot">Preferred Time Slot <span class="req">*</span></label>
+                <select id="bkSlot" name="slot">
+                  <option value="">Choose a slot</option>
+                  <option value="9 AM – 12 PM">9 AM – 12 PM</option>
+                  <option value="12 PM – 3 PM">12 PM – 3 PM</option>
+                  <option value="3 PM – 6 PM">3 PM – 6 PM</option>
+                  <option value="6 PM – 8 PM">6 PM – 8 PM</option>
+                </select>
+                <small class="err" data-err-for="bkSlot"></small>
+              </div>
+
+              <div class="form-field span-2">
+                <label for="bkItems">Estimated Items &amp; Notes</label>
+                <textarea id="bkItems" name="items" rows="4" placeholder="e.g. ~15 kg newspaper, ~5 kg iron, 1 old laptop. Lift assistance needed for fridge."></textarea>
+                <small class="hint">Auto-filled from your calculator estimate.</small>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <p class="form-estimate" id="formEstimateBadge" hidden>
+                <i class="fa-solid fa-indian-rupee-sign"></i> Estimated value: <strong id="formEstimateValue">₹0</strong>
+              </p>
+              <button type="submit" class="btn btn-whatsapp btn-lg">
+                <i class="fa-brands fa-whatsapp"></i> Send Booking on WhatsApp
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SERVICE AREAS ============ -->
+    <section class="section areas-section" id="areas">
+      <div class="container">
+        <div class="section-head center">
+          <h2>Service Areas</h2>
+          <p>Free doorstep pickup across these neighbourhoods (minimum 10 kg load).</p>
+        </div>
+        <div class="areas-grid" id="areasGrid"></div>
+        <p class="areas-note">
+          <i class="fa-solid fa-circle-info"></i> Not sure if we cover your area? Send us a WhatsApp message — we likely do, or will shortly.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ FAQS ============ -->
+    <section class="section faq-section" id="faqs">
+      <div class="container container-narrow">
+        <div class="section-head center">
+          <h2>Frequently Asked Questions</h2>
+          <p>Everything customers usually ask before their first pickup.</p>
+        </div>
+        <div class="faq-list" id="faqList"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#hero" class="brand">
+          <span class="brand-icon"><i class="fa-solid fa-recycle"></i></span>
+          <span class="brand-text">Green<span>Kabadi</span></span>
+        </a>
+        <p>Your friendly neighbourhood Kabadiwala — now online. Best rates, certified digital scales and instant payments at your doorstep.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul class="footer-links">
+          <li><i class="fa-solid fa-phone"></i> <a href="tel:+919876543210">+91 98765 43210</a></li>
+          <li><i class="fa-brands fa-whatsapp"></i> <a href="https://wa.me/919876543210" target="_blank" rel="noopener">WhatsApp us</a></li>
+          <li><i class="fa-solid fa-envelope"></i> <a href="mailto:hello@greenkabadi.in">hello@greenkabadi.in</a></li>
+          <li><i class="fa-solid fa-clock"></i> Mon – Sun, 9 AM – 8 PM</li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="#rates">Scrap Rates</a></li>
+          <li><a href="#calculator">Value Calculator</a></li>
+          <li><a href="#areas">Service Areas</a></li>
+          <li><a href="#book">Book Pickup</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© <span id="footerYear"></span> GreenKabadi. All rights reserved.</p>
+      <!-- Admin login trigger (opens PIN modal) -->
+      <button class="admin-link" id="adminLoginBtn"><i class="fa-solid fa-user-gear"></i> Admin Login</button>
+    </div>
+  </footer>
+
+  <!-- ============ FLOATING WHATSAPP CTA ============ -->
+  <a href="https://wa.me/919876543210?text=Hi!%20I%20want%20to%20sell%20my%20scrap.%20Please%20share%20today's%20rates." target="_blank" rel="noopener" class="whatsapp-float" id="whatsappFloat" aria-label="Chat on WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <!-- Sticky estimate bar (mobile-first, appears when items are added) -->
+  <div class="estimate-bar" id="estimateBar" hidden>
+    <div class="eb-inner container">
+      <div class="eb-text">
+        <small><span id="ebCount">0</span> items in estimate</small>
+        <strong id="ebTotal">₹0</strong>
+      </div>
+      <a href="#calculator" class="btn btn-primary" id="ebOpen"><i class="fa-solid fa-calculator"></i> View Estimate</a>
+    </div>
+  </div>
+
+  <!-- Toast notifications -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ============ ADMIN LOGIN MODAL ============ -->
+  <div class="modal-overlay" id="adminLoginModal" hidden>
+    <div class="modal card" role="dialog" aria-modal="true" aria-labelledby="adminLoginTitle">
+      <button class="modal-close" data-close-modal="adminLoginModal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      <div class="modal-body">
+        <div class="modal-icon"><i class="fa-solid fa-lock"></i></div>
+        <h3 id="adminLoginTitle">Admin Login</h3>
+        <p class="modal-sub">Enter your PIN to manage scrap rates.</p>
+        <form id="adminLoginForm">
+          <div class="form-field">
+            <label for="adminPin">PIN</label>
+            <input type="password" id="adminPin" inputmode="numeric" maxlength="8" placeholder="••••" autocomplete="off" />
+            <small class="err" data-err-for="adminPin"></small>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block btn-lg">Unlock Admin Panel</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ ADMIN PANEL MODAL ============ -->
+  <div class="modal-overlay modal-wide" id="adminPanelModal" hidden>
+    <div class="modal card" role="dialog" aria-modal="true" aria-labelledby="adminPanelTitle">
+      <button class="modal-close" data-close-modal="adminPanelModal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      <div class="modal-body modal-body-wide">
+        <div class="admin-head">
+          <h3 id="adminPanelTitle"><i class="fa-solid fa-user-gear"></i> Rate Manager</h3>
+          <p class="modal-sub">Changes apply to the public site immediately after you press “Save Changes”.</p>
+        </div>
+
+        <!-- Add new material -->
+        <form class="admin-add card-soft" id="adminAddForm">
+          <h4><i class="fa-solid fa-plus"></i> Add New Material</h4>
+          <div class="admin-add-grid">
+            <input type="text" id="newName" placeholder="Material name" />
+            <select id="newCategory">
+              <option value="paper">Paper &amp; Cardboard</option>
+              <option value="metal">Metals (Iron, Copper, Brass)</option>
+              <option value="plastic">Plastics</option>
+              <option value="ewaste">E-Waste &amp; Appliances</option>
+            </select>
+            <input type="number" id="newRate" min="1" step="0.5" placeholder="Rate ₹" />
+            <select id="newUnit">
+              <option value="kg">per kg</option>
+              <option value="piece">per piece</option>
+            </select>
+            <input type="text" id="newNote" placeholder="Condition note (e.g. Clean & dry)" />
+            <button type="submit" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Add</button>
+          </div>
+          <small class="err" data-err-for="adminAddForm"></small>
+        </form>
+
+        <!-- Editable materials table -->
+        <div class="admin-table-wrap">
+          <table class="admin-table" id="adminTable">
+            <thead>
+              <tr>
+                <th>Material</th>
+                <th>Category</th>
+                <th>Rate ₹</th>
+                <th>Unit</th>
+                <th>Condition Note</th>
+                <th>Status</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="adminTableBody"></tbody>
+          </table>
+        </div>
+
+        <!-- Admin actions -->
+        <div class="admin-actions">
+          <button class="btn btn-primary" id="adminSave"><i class="fa-solid fa-floppy-disk"></i> Save Changes</button>
+          <button class="btn btn-outline" id="adminExport"><i class="fa-solid fa-file-export"></i> Export JSON</button>
+          <button class="btn btn-outline" id="adminImportTrigger"><i class="fa-solid fa-file-import"></i> Import JSON</button>
+          <button class="btn btn-danger-outline" id="adminReset"><i class="fa-solid fa-rotate-left"></i> Reset to Default Rates</button>
+          <button class="btn btn-ghost" id="adminLogout"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+        </div>
+        <input type="file" id="adminImportFile" accept="application/json,.json" hidden />
+        <p class="admin-hint"><i class="fa-solid fa-circle-info"></i> “Save Changes” persists rates to your browser's localStorage and refreshes the public rate list, calculator and “last updated” date instantly — no page reload needed.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
